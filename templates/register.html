@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .register-card {
+            max-width: 500px;
+            margin: 40px auto;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .form-label {
+            font-weight: 500;
+        }
+        .form-icon {
+            width: 1.5em;
+            height: 1.5em;
+            margin-right: 8px;
+            color: #0d6efd;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+        .form-select.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="register-card card p-4 mt-5">
+        <h2 class="mb-4 text-center">Create Account</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="first_name" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                    <div id="first_name_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="last_name" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="last_name" name="last_name" required>
+                    <div id="last_name_error" class="error-message"></div>
+                </div>
+                <div class="col-md-12">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                    <div id="username_error" class="error-message"></div>
+                </div>
+                <div class="col-md-12">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                    <div id="email_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                    <div id="password_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="password2" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="password2" name="password2" required>
+                    <div id="password2_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="phone_number" class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" id="phone_number" name="phone_number" placeholder="Enter phone number" required>
+                    <div id="phone_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="sex" class="form-label">Sex</label>
+                    <select class="form-select" id="sex" name="sex" required>
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div id="sex_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="birthdate" class="form-label">Birthdate</label>
+                    <input type="date" class="form-control" id="birthdate" name="birthdate" required>
+                    <div id="birthdate_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="country" class="form-label">Country</label>
+                    <select class="form-select" id="country" name="country" required onchange="updatePhonePlaceholder()">
+                        <option value="Ethiopia" data-code="+251">Ethiopia (+251)</option>
+                        <option value="Kenya" data-code="+254">Kenya (+254)</option>
+                        <option value="Uganda" data-code="+256">Uganda (+256)</option>
+                        <option value="Tanzania" data-code="+255">Tanzania (+255)</option>
+                        <option value="South Africa" data-code="+27">South Africa (+27)</option>
+                        <option value="Nigeria" data-code="+234">Nigeria (+234)</option>
+                        <option value="Ghana" data-code="+233">Ghana (+233)</option>
+                        <option value="Egypt" data-code="+20">Egypt (+20)</option>
+                        <option value="Morocco" data-code="+212">Morocco (+212)</option>
+                        <option value="Algeria" data-code="+213">Algeria (+213)</option>
+                        <option value="Tunisia" data-code="+216">Tunisia (+216)</option>
+                        <option value="Libya" data-code="+218">Libya (+218)</option>
+                        <option value="Sudan" data-code="+249">Sudan (+249)</option>
+                        <option value="Somalia" data-code="+252">Somalia (+252)</option>
+                        <option value="Djibouti" data-code="+253">Djibouti (+253)</option>
+                        <option value="Eritrea" data-code="+291">Eritrea (+291)</option>
+                        <option value="United States" data-code="+1">United States (+1)</option>
+                        <option value="United Kingdom" data-code="+44">United Kingdom (+44)</option>
+                        <option value="Canada" data-code="+1">Canada (+1)</option>
+                        <option value="Australia" data-code="+61">Australia (+61)</option>
+                        <option value="Germany" data-code="+49">Germany (+49)</option>
+                        <option value="France" data-code="+33">France (+33)</option>
+                        <option value="Italy" data-code="+39">Italy (+39)</option>
+                        <option value="Spain" data-code="+34">Spain (+34)</option>
+                        <option value="Netherlands" data-code="+31">Netherlands (+31)</option>
+                        <option value="Belgium" data-code="+32">Belgium (+32)</option>
+                        <option value="Switzerland" data-code="+41">Switzerland (+41)</option>
+                        <option value="Austria" data-code="+43">Austria (+43)</option>
+                        <option value="Sweden" data-code="+46">Sweden (+46)</option>
+                        <option value="Norway" data-code="+47">Norway (+47)</option>
+                        <option value="Denmark" data-code="+45">Denmark (+45)</option>
+                        <option value="Finland" data-code="+358">Finland (+358)</option>
+                        <option value="Poland" data-code="+48">Poland (+48)</option>
+                        <option value="Czech Republic" data-code="+420">Czech Republic (+420)</option>
+                        <option value="Hungary" data-code="+36">Hungary (+36)</option>
+                        <option value="Romania" data-code="+40">Romania (+40)</option>
+                        <option value="Bulgaria" data-code="+359">Bulgaria (+359)</option>
+                        <option value="Greece" data-code="+30">Greece (+30)</option>
+                        <option value="Turkey" data-code="+90">Turkey (+90)</option>
+                        <option value="Russia" data-code="+7">Russia (+7)</option>
+                        <option value="Ukraine" data-code="+380">Ukraine (+380)</option>
+                        <option value="Belarus" data-code="+375">Belarus (+375)</option>
+                        <option value="India" data-code="+91">India (+91)</option>
+                        <option value="China" data-code="+86">China (+86)</option>
+                        <option value="Japan" data-code="+81">Japan (+81)</option>
+                        <option value="South Korea" data-code="+82">South Korea (+82)</option>
+                        <option value="Thailand" data-code="+66">Thailand (+66)</option>
+                        <option value="Vietnam" data-code="+84">Vietnam (+84)</option>
+                        <option value="Malaysia" data-code="+60">Malaysia (+60)</option>
+                        <option value="Singapore" data-code="+65">Singapore (+65)</option>
+                        <option value="Indonesia" data-code="+62">Indonesia (+62)</option>
+                        <option value="Philippines" data-code="+63">Philippines (+63)</option>
+                        <option value="Brazil" data-code="+55">Brazil (+55)</option>
+                        <option value="Argentina" data-code="+54">Argentina (+54)</option>
+                        <option value="Chile" data-code="+56">Chile (+56)</option>
+                        <option value="Colombia" data-code="+57">Colombia (+57)</option>
+                        <option value="Peru" data-code="+51">Peru (+51)</option>
+                        <option value="Venezuela" data-code="+58">Venezuela (+58)</option>
+                        <option value="Mexico" data-code="+52">Mexico (+52)</option>
+                    </select>
+                    <div id="country_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="region" class="form-label">Region</label>
+                    <input type="text" class="form-control" id="region" name="region" required>
+                    <div id="region_error" class="error-message"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="current_address" class="form-label">Current Address</label>
+                    <input type="text" class="form-control" id="current_address" name="current_address" required>
+                    <div id="current_address_error" class="error-message"></div>
+                </div>
+            </div>
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">Register</button>
+            </div>
+            <div class="text-center mt-3">
+                <a href="{% url 'login' %}" class="btn btn-link">Already have an account? Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+// Phone validation patterns for different countries
+const phonePatterns = {
+    'Ethiopia': /^((\+2519\d{8})|(09\d{8}))$/,
+    'Kenya': /^((\+2547\d{8})|(07\d{8}))$/,
+    'Uganda': /^((\+2567\d{8})|(07\d{8}))$/,
+    'Tanzania': /^((\+2557\d{8})|(07\d{8}))$/,
+    'South Africa': /^((\+27[6-8]\d{8})|(0[6-8]\d{8}))$/,
+    'Nigeria': /^((\+234[7-9]\d{8})|(0[7-9]\d{8}))$/,
+    'Ghana': /^((\+233[2-9]\d{8})|(0[2-9]\d{8}))$/,
+    'Egypt': /^((\+20[1-2]\d{8})|(01[1-2]\d{8}))$/,
+    'United States': /^\+1\d{10}$/,
+    'United Kingdom': /^\+44\d{10}$/,
+    'Canada': /^\+1\d{10}$/,
+    'Australia': /^\+61\d{9}$/,
+    'Germany': /^\+49\d{10,11}$/,
+    'France': /^\+33\d{9}$/,
+    'Italy': /^\+39\d{10}$/,
+    'Spain': /^\+34\d{9}$/,
+    'India': /^\+91\d{10}$/,
+    'China': /^\+86\d{11}$/,
+    'Japan': /^\+81\d{10}$/,
+    'Brazil': /^\+55\d{10,11}$/,
+    'Mexico': /^\+52\d{10}$/,
+    'default': /^\+?\d{7,15}$/ // Generic pattern for other countries
+};
+
+// Update phone placeholder based on selected country
+function updatePhonePlaceholder() {
+    const countrySelect = document.getElementById('country');
+    const phoneInput = document.getElementById('phone_number');
+    const selectedOption = countrySelect.options[countrySelect.selectedIndex];
+    
+    if (selectedOption && selectedOption.dataset.code) {
+        const countryCode = selectedOption.dataset.code;
+        const countryName = selectedOption.value;
+        
+        // Set placeholder based on country
+        if (countryName === 'Ethiopia') {
+            phoneInput.placeholder = `e.g. ${countryCode}912345678 or 0912345678`;
+        } else if (countryName === 'Kenya' || countryName === 'Uganda' || countryName === 'Tanzania') {
+            phoneInput.placeholder = `e.g. ${countryCode}712345678 or 0712345678`;
+        } else if (countryName === 'United States' || countryName === 'Canada') {
+            phoneInput.placeholder = `e.g. ${countryCode}5551234567`;
+        } else if (countryName === 'United Kingdom') {
+            phoneInput.placeholder = `e.g. ${countryCode}7911123456`;
+        } else if (countryName === 'Australia') {
+            phoneInput.placeholder = `e.g. ${countryCode}412345678`;
+        } else if (countryName === 'India') {
+            phoneInput.placeholder = `e.g. ${countryCode}9876543210`;
+        } else if (countryName === 'China') {
+            phoneInput.placeholder = `e.g. ${countryCode}13812345678`;
+        } else if (countryName === 'Japan') {
+            phoneInput.placeholder = `e.g. ${countryCode}9012345678`;
+        } else {
+            phoneInput.placeholder = `e.g. ${countryCode}123456789`;
+        }
+    } else {
+        phoneInput.placeholder = 'Enter phone number';
+    }
+}
+
+// Function to show error message for a specific field
+function showError(fieldId, message) {
+    const errorDiv = document.getElementById(fieldId + '_error');
+    const field = document.getElementById(fieldId);
+    
+    if (errorDiv) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+    }
+    
+    if (field) {
+        field.classList.add('is-invalid');
+    }
+}
+
+// Function to hide error message for a specific field
+function hideError(fieldId) {
+    const errorDiv = document.getElementById(fieldId + '_error');
+    const field = document.getElementById(fieldId);
+    
+    if (errorDiv) {
+        errorDiv.style.display = 'none';
+    }
+    
+    if (field) {
+        field.classList.remove('is-invalid');
+    }
+}
+
+// Function to clear all error messages
+function clearAllErrors() {
+    const errorDivs = document.querySelectorAll('[id$="_error"]');
+    errorDivs.forEach(div => {
+        div.style.display = 'none';
+    });
+}
+
+// Phone validation based on selected country
+function validatePhone(phone, country) {
+    const pattern = phonePatterns[country] || phonePatterns['default'];
+    return pattern.test(phone);
+}
+
+// Birthdate validation: at least 18 years old
+function validateBirthdate(dateString) {
+    const birthDate = new Date(dateString);
+    const today = new Date();
+    const age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        return age - 1 >= 18;
+    }
+    return age >= 18;
+}
+
+// Password validation: min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char
+function validatePassword(password) {
+    return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/.test(password);
+}
+
+document.querySelector('form').addEventListener('submit', function(e) {
+    // Clear all previous error messages
+    clearAllErrors();
+    
+    const first_name = document.getElementById('first_name').value.trim();
+    const last_name = document.getElementById('last_name').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password2 = document.getElementById('password2').value;
+    const sex = document.getElementById('sex').value;
+    const region = document.getElementById('region').value.trim();
+    const current_address = document.getElementById('current_address').value.trim();
+    const phone = document.getElementById('phone_number').value;
+    const birthdate = document.getElementById('birthdate').value;
+    const password = document.getElementById('password').value;
+    const country = document.getElementById('country').value;
+    
+    let hasErrors = false;
+    if (!first_name) {
+        showError('first_name', 'First name is required.');
+        hasErrors = true;
+    }
+    if (!last_name) {
+        showError('last_name', 'Last name is required.');
+        hasErrors = true;
+    }
+    if (!username) {
+        showError('username', 'Username is required.');
+        hasErrors = true;
+    }
+    if (!email) {
+        showError('email', 'Email is required.');
+        hasErrors = true;
+    }
+    if (!password2) {
+        showError('password2', 'Please confirm your password.');
+        hasErrors = true;
+    }
+    if (!sex) {
+        showError('sex', 'Sex is required.');
+        hasErrors = true;
+    }
+    if (!region) {
+        showError('region', 'Region is required.');
+        hasErrors = true;
+    }
+    if (!current_address) {
+        showError('current_address', 'Current address is required.');
+        hasErrors = true;
+    }
+    if (!country) {
+        showError('country', 'Please select a country.');
+        hasErrors = true;
+    }
+    if (!phone) {
+        showError('phone_number', 'Phone number is required.');
+        hasErrors = true;
+    } else if (!validatePhone(phone, country)) {
+        showError('phone_number', `Please enter a valid ${country} phone number.`);
+        hasErrors = true;
+    }
+    if (!birthdate) {
+        showError('birthdate', 'Birthdate is required.');
+        hasErrors = true;
+    } else if (!validateBirthdate(birthdate)) {
+        showError('birthdate', 'You must be at least 18 years old to register.');
+        hasErrors = true;
+    }
+    if (!password) {
+        showError('password', 'Password is required.');
+        hasErrors = true;
+    } else if (!validatePassword(password)) {
+        showError('password', 'Password must be at least 8 characters long and include uppercase, lowercase, digit, and special character.');
+        hasErrors = true;
+    }
+    if (password && password2 && password !== password2) {
+        showError('password2', 'Passwords do not match.');
+        hasErrors = true;
+    }
+    if (hasErrors) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// Real-time validation functions
+function validatePhoneOnInput() {
+    const phone = document.getElementById('phone_number').value;
+    const country = document.getElementById('country').value;
+    
+    if (phone && country) {
+        if (!validatePhone(phone, country)) {
+            showError('phone_number', `Please enter a valid ${country} phone number.`);
+        } else {
+            hideError('phone_number');
+        }
+    } else {
+        hideError('phone_number');
+    }
+}
+
+function validateBirthdateOnInput() {
+    const birthdate = document.getElementById('birthdate').value;
+    
+    if (birthdate) {
+        if (!validateBirthdate(birthdate)) {
+            showError('birthdate', 'You must be at least 18 years old to register.');
+        } else {
+            hideError('birthdate');
+        }
+    } else {
+        hideError('birthdate');
+    }
+}
+
+function validatePasswordOnInput() {
+    const password = document.getElementById('password').value;
+    
+    if (password) {
+        if (!validatePassword(password)) {
+            showError('password', 'Password must be at least 8 characters long and include uppercase, lowercase, digit, and special character.');
+        } else {
+            hideError('password');
+        }
+    } else {
+        hideError('password');
+    }
+}
+
+function validateCountryOnChange() {
+    const country = document.getElementById('country').value;
+    
+    if (!country) {
+        showError('country', 'Please select a country.');
+    } else {
+        hideError('country');
+    }
+}
+
+// Initialize placeholder and add event listeners on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updatePhonePlaceholder();
+    
+    // Add real-time validation listeners
+    document.getElementById('first_name').addEventListener('input', function() {
+        if (this.value.trim()) hideError('first_name');
+    });
+    document.getElementById('last_name').addEventListener('input', function() {
+        if (this.value.trim()) hideError('last_name');
+    });
+    document.getElementById('username').addEventListener('input', function() {
+        if (this.value.trim()) hideError('username');
+    });
+    document.getElementById('email').addEventListener('input', function() {
+        if (this.value.trim()) hideError('email');
+    });
+    document.getElementById('password2').addEventListener('input', function() {
+        if (this.value) hideError('password2');
+    });
+    document.getElementById('sex').addEventListener('change', function() {
+        if (this.value) hideError('sex');
+    });
+    document.getElementById('region').addEventListener('input', function() {
+        if (this.value.trim()) hideError('region');
+    });
+    document.getElementById('current_address').addEventListener('input', function() {
+        if (this.value.trim()) hideError('current_address');
+    });
+    document.getElementById('phone_number').addEventListener('input', validatePhoneOnInput);
+    document.getElementById('birthdate').addEventListener('change', validateBirthdateOnInput);
+    document.getElementById('password').addEventListener('input', validatePasswordOnInput);
+    document.getElementById('country').addEventListener('change', function() {
+        updatePhonePlaceholder();
+        validateCountryOnChange();
+        validatePhoneOnInput(); // Re-validate phone when country changes
+    });
+});
+</script>
+</body>
+</html>
