@@ -139,8 +139,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 #Emailing settings
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_HOST_USER = 'OroTechEHS@gmail.com'
-EMAIL_HOST_PASSWORD = 'kqqceirvdbqqujag'
+EMAIL_HOST_USER = 'test123@gmail.com'
+EMAIL_HOST_PASSWORD = 'test123sdsfrtrcrfrefer'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 #DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
