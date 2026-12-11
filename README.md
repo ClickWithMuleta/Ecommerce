@@ -1,4 +1,11 @@
-# Mule Ecommerce
+# Ecommerce Website
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
 Mule Ecommerce is a Django-based ecommerce and account management platform. It provides a polished public storefront, secure user registration and verification, profile management, password recovery, and a staff-only administration experience for managing customer accounts.
 
@@ -221,16 +228,5 @@ Before production deployment:
 
 ## Known Scope
 
-This repository currently emphasizes account and user-management workflows. Product catalogs, shopping carts, checkout, orders, payments, and inventory are not yet implemented as domain models or routes.
+This repository currently emphasizes account and user-management workflows. Product catalogs, shopping carts, checkout, orders, payments, and inventory are not yet implemented for this public repo, it implemented in private repo you can full access if you are contributer.
 
-## Contributing
-
-1. Create a feature branch.
-2. Make focused changes with clear commit messages.
-3. Add or update tests for changed behavior.
-4. Run migrations, tests, and system checks.
-5. Open a pull request describing the implementation and verification.
-
-## License
-
-No license has been specified. Add a `LICENSE` file before distributing or using this project in a commercial context.
